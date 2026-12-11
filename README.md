@@ -2,6 +2,18 @@
 
 A premium, 3D portfolio site for a freelance AI UGC ad creator. Built with React, Vite, TypeScript, Three.js (React Three Fiber) and Framer Motion.
 
+**Live:** <https://b4a6-2edf.github.io/> — hosted free on GitHub Pages.
+**Repo:** <https://github.com/B4A6-2EDF/B4A6-2EDF.github.io>
+
+## Publish updates
+
+```bash
+npm run deploy          # builds and pushes the site to GitHub Pages
+git push                # pushes the source changes to the repo
+```
+
+The live site updates about 30–60 seconds after `npm run deploy`.
+
 ## Run it
 
 ```bash
@@ -90,7 +102,13 @@ The floating chat is a local assistant — no key, no server, no per-message cos
 
 ### 6. Publish it (hosting)
 
-The site is a static single page, so every host below works. There is no backend to run — the chat is local and the form uses `mailto:`.
+**This site is already live on GitHub Pages:** <https://b4a6-2edf.github.io/>
+
+- The HTML/JS is published from the `gh-pages` branch.
+- `npm run deploy` rebuilds and republishes it.
+- To move to a custom domain: add it in **GitHub → Settings → Pages → Custom domain**, then create a `public/CNAME` file containing your domain and run `npm run deploy`.
+
+The alternatives below are still useful if you outgrow GitHub Pages.
 
 **Fastest: Netlify Drop (no GitHub needed)**
 
@@ -124,25 +142,25 @@ firebase deploy --only hosting
 
 Hosting makes the site live. Getting listed in Google search is a separate step:
 
-1. **Use your own domain.** A custom domain (`hookline.studio` in this project) looks more credible and ranks better than a `*.netlify.app` link.
-2. **Update the placeholder domain.** Search the project for `hookline.studio` and replace it with your real URL in:
+1. **Use your own domain (optional).** The site currently lives at `b4a6-2edf.github.io`, which is fine for a portfolio. A custom domain (`hookline.studio` or similar) looks more credible and is worth it if you are pitching brands.
+2. **If you connect a domain, update the URLs.** Replace `https://b4a6-2edf.github.io` with your domain in:
    - `index.html` (canonical, `og:url`, `og:image`, JSON-LD)
    - `public/robots.txt` (Sitemap line)
    - `public/sitemap.xml` (`<loc>`)
+   Then run `npm run deploy`.
 3. **Verify the site in Google Search Console** — <https://search.google.com/search-console>:
-   - Add a **Domain** property (recommended) and add the DNS TXT record Google gives you, or
-   - Add a **URL-prefix** property and paste Google's verification meta tag into `index.html` where the comment is, then redeploy.
-4. **Submit the sitemap**: in Search Console → **Sitemaps**, enter `sitemap.xml` and submit. It should read `https://your-domain.com/sitemap.xml`.
-5. **Request indexing**: use **URL Inspection** on your homepage → **Request indexing**. This puts it in the queue; it is not instant.
+   - Choose **URL-prefix** and enter `https://b4a6-2edf.github.io/`.
+   - Pick **HTML tag** verification. Paste the meta tag Google gives you into `index.html` where the comment is, then run `npm run deploy`. (The HTML file upload method works too: put Google's file in `public/`.)
+   - A **Domain** property needs DNS access, so it only applies once you own a domain.
+4. **Submit the sitemap**: in Search Console → **Sitemaps**, enter `https://b4a6-2edf.github.io/sitemap.xml` and submit.
+5. **Request indexing**: use **URL Inspection** on the homepage → **Request indexing**. This puts it in the queue; it is not instant.
 6. **Help it get found**:
    - Create a [Google Business Profile](https://business.google.com) if you offer services locally.
    - Add the site link to Instagram, TikTok, LinkedIn, Dribbble/Behance and your email signature.
    - Publish a couple of concrete case studies — pages with specific work and results attract links, which is what actually moves rankings.
-7. **Wait.** A new domain typically takes a few days to a few weeks to appear in Google. Check **Pages → Indexed** in Search Console. Google renders JavaScript, so this React site can be indexed as-is.
+7. **Wait.** A new site typically takes a few days to a few weeks to appear in Google. Check **Pages → Indexed** in Search Console. Google renders JavaScript, so this React site can be indexed as-is.
 
 > If search traffic matters a lot, the next upgrade is prerendering the page to static HTML (e.g. `vite-plugin-prerender` or `react-snap`) so crawlers get the full copy without running JS. Not required for a portfolio, but it helps.
-
-### 8. Deploy checklist
 
 ## Performance notes
 
@@ -158,7 +176,7 @@ Hosting makes the site live. Getting listed in Google search is a separate step:
 - [ ] Wire the contact form to a real endpoint or confirm `mailto:` is fine
 - [ ] Update the chat answers in `src/chat.ts` (pricing, availability) to match your offer
 - [ ] Update email, socials, availability and footer year
-- [ ] Replace `hookline.studio` with your real domain in `index.html`, `robots.txt` and `sitemap.xml`
+- [ ] If you add a custom domain, replace `b4a6-2edf.github.io` in `index.html`, `robots.txt` and `sitemap.xml`
 - [ ] Replace `public/og.jpg` if the brand or headline changes
 - [ ] Deploy, verify in Google Search Console, submit the sitemap
 - [ ] Run Lighthouse on mobile; test on a mid-range Android
