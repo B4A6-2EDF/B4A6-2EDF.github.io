@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.vite
+
+# Reference screenshots (not part of the site)
+WhatsApp Image*
+
